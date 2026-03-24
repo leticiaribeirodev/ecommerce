@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopbox — Loja Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://js.stripe.com/v3/"></script>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a class="nav-logo" href="#">Shop<span>box</span></a>
+      <ul class="nav-center">
+        <li><a href="#categorias">Categorias</a></li>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#">Promoções</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="search-bar">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <input
+            type="text"
+            placeholder="Buscar produto..."
+            oninput="filtrarProdutos(this.value)"
+          />
+        </div>
+        <button class="cart-btn" onclick="toggleCart()">
+          🛒 Carrinho <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-content">
+        <span class="hero-promo">🔥 Semana de ofertas — até 40% off</span>
+        <h1 class="hero-title">Tudo que você<br />precisa, aqui.</h1>
+        <p class="hero-sub">
+          Produtos de qualidade com entrega rápida e preço justo.
+        </p>
+        <a href="#produtos" class="hero-cta">
+          Ver produtos
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+      <div class="hero-visual">🛍️</div>
+    </section>
+
+    <!-- CATEGORIAS -->
+    <section id="categorias">
+      <p
+        style="
+          font-size: 0.8rem;
+          text-transform: uppercase;
+          letter-spacing: 0.15em;
+          color: var(--muted);
+          font-weight: 600;
+        "
+      >
+        Categorias
+      </p>
+      <div class="cat-grid">
+        <a
+          class="cat-card active"
+          onclick="filtrarCategoria('todos', this)"
+          href="#"
+        >
+          <span class="cat-icon">🏠</span>
+          <span class="cat-name">Todos</span>
+        </a>
+        <a
+          class="cat-card"
+          onclick="filtrarCategoria('eletronicos', this)"
+          href="#"
+        >
+          <span class="cat-icon">📱</span>
+          <span class="cat-name">Eletrônicos</span>
+        </a>
+        <a class="cat-card" onclick="filtrarCategoria('casa', this)" href="#">
+          <span class="cat-icon">🛋️</span>
+          <span class="cat-name">Casa</span>
+        </a>
+        <a class="cat-card" onclick="filtrarCategoria('moda', this)" href="#">
+          <span class="cat-icon">👕</span>
+          <span class="cat-name">Moda</span>
+        </a>
+        <a
+          class="cat-card"
+          onclick="filtrarCategoria('esporte', this)"
+          href="#"
+        >
+          <span class="cat-icon">⚽</span>
+          <span class="cat-name">Esporte</span>
+        </a>
+        <a class="cat-card" onclick="filtrarCategoria('beleza', this)" href="#">
+          <span class="cat-icon">💄</span>
+          <span class="cat-name">Beleza</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="produtos">
+      <div class="produtos-header">
+        <p class="produtos-title">Produtos em destaque</p>
+        <div class="filter-row">
+          <button
+            class="filter-btn active"
+            onclick="ordenar('relevancia', this)"
+          >
+            Relevância
+          </button>
+          <button class="filter-btn" onclick="ordenar('menor', this)">
+            Menor preço
+          </button>
+          <button class="filter-btn" onclick="ordenar('maior', this)">
+            Maior preço
+          </button>
+          <button class="filter-btn" onclick="ordenar('desconto', this)">
+            Promoções
+          </button>
+        </div>
+      </div>
+      <div class="prod-grid" id="prod-grid"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <a class="footer-logo" href="#">Shop<span>box</span></a>
+      <div class="footer-links">
+        <a href="#">Sobre nós</a>
+        <a href="#">Trocas e devoluções</a>
+        <a href="#">Política de privacidade</a>
+        <a href="#">Contato</a>
+      </div>
+      <p class="footer-text">© 2025 Shopbox. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- CARRINHO LATERAL -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-panel" id="cart-panel">
+      <div class="cart-header">
+        <p class="cart-title">Seu carrinho</p>
+        <button class="cart-close" onclick="toggleCart()">✕</button>
+      </div>
+      <div class="cart-items" id="cart-items">
+        <div class="cart-empty">
+          <span class="cart-empty-icon">🛒</span>
+          <p>Seu carrinho está vazio</p>
+        </div>
+      </div>
+      <div class="cart-footer" id="cart-footer" style="display: none">
+        <div class="cart-total">
+          <span>Total</span><span id="cart-total">R$ 0,00</span>
+        </div>
+        <button class="checkout-btn" onclick="finalizar()">
+          Finalizar compra →
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
